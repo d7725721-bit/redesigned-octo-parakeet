@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Payment Tracker</title>
+  <link rel="stylesheet" href="assets/fontawesome.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-wallet"></i></div>
+        <div class="brand-text">
+          <strong>PayTrack</strong>
+          <span>Client payments</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-item active" data-view="dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-view="clients"><i class="fa-solid fa-users"></i><span>Clients</span></button>
+        <button class="nav-item" data-view="payments"><i class="fa-solid fa-money-bill-transfer"></i><span>Payments</span></button>
+        <button class="nav-item" data-view="invoices"><i class="fa-solid fa-file-invoice"></i><span>Invoices</span></button>
+        <p class="nav-label" style="margin-top:26px">TOOLS</p>
+        <button class="nav-item" data-view="reports"><i class="fa-solid fa-chart-simple"></i><span>Reports</span></button>
+        <button class="nav-item" data-view="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">SG</div>
+        <div class="user-info"><strong>Sylvia Goda</strong><span>Administrator</span></div>
+        <i class="fa-solid fa-ellipsis user-more"></i>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="globalSearch" placeholder="Search clients, invoices, payments..." />
+          <kbd>⌘ K</kbd>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn notification-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+          <button class="btn btn-primary" id="quickAddBtn"><i class="fa-solid fa-plus"></i> Add New</button>
+        </div>
+      </header>
+
+      <!-- View container -->
+      <div class="content" id="content"><!-- rendered by JS --></div>
+    </main>
+  </div>
+
+  <!-- Modal container -->
+  <div id="modalRoot"></div>
+  <!-- Toast container -->
+  <div id="toastRoot" class="toast-root"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
